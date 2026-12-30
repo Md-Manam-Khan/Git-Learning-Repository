@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticky Wall</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="panel">
+    <aside class="menu">
+      <div class="menu-head"><h2>Menu</h2><i class="fa-solid fa-bars"></i></div>
+      <label class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="search" type="search" placeholder="Search" aria-label="Search notes">
+      </label>
+      <h3>Tasks</h3>
+      <button class="item filter selected" data-filter="all"><i class="fa-solid fa-note-sticky"></i>Sticky Wall<span class="badge" id="count-all">0</span></button>
+      <button class="item filter" data-filter="pending"><i class="fa-regular fa-clock"></i>Pending<span class="badge" id="count-pending">0</span></button>
+      <button class="item filter" data-filter="completed"><i class="fa-solid fa-check"></i>Completed<span class="badge" id="count-completed">0</span></button>
+      <h3>Lists</h3>
+      <div class="item"><span class="square pink"></span>Personal<span class="badge">3</span></div>
+      <div class="item"><span class="square blue"></span>Work<span class="badge">3</span></div>
+      <div class="item"><span class="square yellow"></span>List 1<span class="badge">3</span></div>
+      <div class="item"><i class="fa-solid fa-plus"></i>Add New List</div>
+      <h3>Tags</h3>
+      <div class="tags"><span class="blue">Tag 1</span><span class="pink">Tag 2</span><span>+ Add Tag</span></div>
+      <div class="menu-foot">
+        <div class="item"><i class="fa-solid fa-sliders"></i>Settings</div>
+        <div class="item"><i class="fa-solid fa-right-from-bracket"></i>Sign out</div>
+      </div>
+    </aside>
+    <main>
+      <h1>Sticky Wall</h1>
+      <p id="error" class="error" role="alert"></p>
+      <p id="status" role="status"></p>
+      <div class="grid" id="grid">
+        <button class="plus" id="plus" aria-label="Add a to-do"><i class="fa-solid fa-plus"></i></button>
+      </div>
+    </main>
+  </div>
+  <dialog id="dialog">
+    <form id="form">
+      <label for="text">New to-do</label>
+      <input id="text" autocomplete="off">
+      <p id="form-error" class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" id="add">Add to-do</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="assets/script.js"></script>
+</body>
+</html>
